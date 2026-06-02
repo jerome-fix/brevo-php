@@ -3128,6 +3128,7 @@ class ContactsApi
                 $content = $responseBody; //stream goes to serializer
             } else {
                 $content = $responseBody->getContents();
+
                 if (!in_array($returnType, ['string','integer','bool'])) {
                     $content = json_decode($content);
                 }
@@ -3147,6 +3148,7 @@ class ContactsApi
                         '\Brevo\Client\Model\GetAttributes',
                         $e->getResponseHeaders()
                     );
+
                     $e->setResponseObject($data);
                     break;
             }
